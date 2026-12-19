@@ -21,20 +21,16 @@ allowBuilds:
 # again. Needed by @astrojs/check. Read from the registry with `npm view` on 2026-10-12.
 trustPolicyExclude:
   - chokidar@4.0.3
-# Audit exemptions, each one advisory by its GitHub ID, reviewed and approved by Andy.
-# GHSA-g3hv-75wg-m249 (Andy, 2026-11-04): minimatch below 11.0.1 can be made slow by a glob
-# pattern an attacker writes. minimatch reaches the site only through ESLint, which matches the
-# project's own fixed patterns on Andy's Mac and in CI; nothing of it is published. Its only fix
-# is minimatch 11, and ESLint 10.14.0 (the latest, read 2026-11-04) requires ^10.2.6. Remove
-# this exemption once ESLint accepts minimatch 11.
-auditConfig:
-  ignoreGhsas:
-    - GHSA-g3hv-75wg-m249
 # Version overrides, each one reviewed and approved by Andy (by merging the PR that adds it).
 # @emnapi/runtime 1.11.3 (2026-11-15): @napi-rs/wasm-runtime accepts "^1.7.1 || ^2.0.0-alpha.4"
 # as a peer, and from @astrojs/check 0.9.12 pnpm resolves it to 2.0.0-beta.2, beside
 # @emnapi/core 1.11.3. The two do not match, and @astrojs/check fails as it loads
 # ("this.bridge.setLastError is not a function"), so `astro check` reports it as missing.
 # 1.11.3 is the latest stable release. Remove this override once @emnapi 2.0 is stable.
+# css-what 8.1.0 (2026-12-18): the first release that fixes GHSA-4x64-245j-54h4,
+# GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff. It reaches the site only through Astro's svgo,
+# and svgo 4.1.0 (the latest) and its css-select 6.0.0 both ask for "^7.0.0", which has no fixed
+# release. Remove this override once svgo accepts css-what 8.
 overrides:
   "@emnapi/runtime": 1.11.3
+  css-what: 8.1.0
