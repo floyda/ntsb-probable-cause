@@ -6,6 +6,7 @@ import Panel from "../components/Panel.astro";
 import Base from "../layouts/Base.astro";
 import { exportDir, loadExport } from "../lib/export";
 import { checkCounts, closureNights, openLines } from "../lib/open";
+import { PAUSE } from "../lib/pause";
 import { BOARD_START, closedLong } from "../lib/words";
 
 const { index } = loadExport(exportDir());
@@ -16,6 +17,8 @@ const nights = closureNights(index.counts);
 const since = closedLong(BOARD_START);
 const caption = `Cases closed each night since ${since}`;
 const onBoard = `Cases closed since ${since} are on`;
+// While new cases are paused, a case can close without reaching the board.
+const exception = PAUSE === null ? "" : `, ${PAUSE.waiting}`;
 ---
 
 <Base
@@ -27,7 +30,8 @@ const onBoard = `Cases closed since ${since} are on`;
     <h1>Open cases</h1>
     <p class="lede">{lines.slice(0, 2).join(" ")}</p>
     <p>
-        {lines.slice(2).join(" ")} {onBoard} <a href="/">the board</a>.
+        {lines.slice(2).join(" ")} {onBoard} <a href="/">the board</a>
+        {exception}.
     </p>
 
     <Panel>

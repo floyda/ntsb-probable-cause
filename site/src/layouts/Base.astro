@@ -9,6 +9,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "../styles/tokens.css";
 import SiteFooter from "../components/SiteFooter.astro";
+import PauseNotice from "../components/PauseNotice.astro";
 import Rail from "../components/Rail.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { cardFor, cardVersion, CARD_DIR } from "../lib/cards";
@@ -80,6 +81,7 @@ const imageUrl = new URL(`/${CARD_DIR}/${shared.name}.png?v=${cardVersion(shared
     </head>
     <body>
         <SiteHeader current={current} />
+        <PauseNotice />
         <div class={places === undefined ? "page" : "page with-rail"}>
             {places !== undefined && <Rail places={places} />}
             <main id="content" tabindex="-1">

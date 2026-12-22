@@ -269,6 +269,12 @@ aws codebuild batch-get-projects --profile ntsb --region eu-west-2 \
 From here, only a merge to `main` changes the site's code, and the copy of this command you keep
 is the Stage 9 one.
 
+## The paused notice
+
+While Ellery cannot code new cases, every page shows a notice under the top bar. Its words are in
+`site/src/lib/pause.ts`. To take it down, set `PAUSE` to `null` there and merge to `main`; the
+push rebuilds the site.
+
 ## What it costs
 
 From spec §18.3 (AWS pricing pages, read 2026-10-11, and the flat-rate plan's guide, read

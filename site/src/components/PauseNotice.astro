@@ -1,0 +1,52 @@
+---
+// The notice under the top bar while new cases are paused (lib/pause.ts); nothing when they are
+// not. It is not drawn as an amber sign, which labels a section (Sign.astro). It has
+// a name of its own, so a screen reader can find it or pass it by.
+import { PAUSE } from "../lib/pause";
+---
+
+{PAUSE !== null && (
+    <aside class="pause" aria-label="Notice: new cases are paused">
+        <div class="panel">
+            <span class="label">{PAUSE.label}</span>
+            <p>
+                <strong>{PAUSE.lead}</strong> {PAUSE.detail}
+            </p>
+        </div>
+    </aside>
+)}
+
+<style>
+    /* The same box as .page (tokens.css), so the notice's edges line up with the column's. */
+    .pause {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 72rem;
+        margin-inline: auto;
+        padding: 1rem;
+    }
+    /* The site's amber as an edge; the word beside it carries the meaning. */
+    .panel {
+        border-left: 4px solid var(--sign);
+    }
+    .label {
+        color: var(--ink-muted);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 2;
+        letter-spacing: var(--mono-track);
+        text-transform: uppercase;
+    }
+    p {
+        margin: 0;
+        max-width: 44rem;
+    }
+    @media (min-width: 1000px) {
+        .panel {
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 1rem;
+            align-items: start;
+        }
+    }
+</style>
