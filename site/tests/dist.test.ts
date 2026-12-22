@@ -10,6 +10,7 @@ import { LADDER } from "../src/lib/ladder";
 import { anchorFor, shown } from "../src/lib/methods";
 import { cardFor, cardVersion } from "../src/lib/cards";
 import { closureNights, openLines } from "../src/lib/open";
+import { PAUSE } from "../src/lib/pause";
 import { ROUTE_QUESTIONS } from "../src/lib/route";
 import { AUTHOR_HOME, AUTHOR_URL, COPYRIGHT, PAGES } from "../src/lib/site";
 import { count, countOf, numbers, pointsOn, usd, withInterval } from "../src/lib/numbers";
@@ -153,6 +154,19 @@ describe.skipIf(!built)("checks over every built page (needs `pnpm run build` fi
                 .map((m) => m[0])
                 .filter((m) => (m.match(/[0-9]/g) ?? []).length >= 2);
             expect(found).toEqual([]);
+        },
+    );
+});
+
+describe.skipIf(!built)("the paused notice", () => {
+    it.each(htmlFiles().map((p) => relative(DIST, p).split(sep).join("/")))(
+        "%s shows it exactly while new cases are paused",
+        (page) => {
+            const html = readFileSync(join(DIST, page), "utf8");
+            expect(html.includes('<aside class="pause"')).toBe(PAUSE !== null);
+            if (PAUSE !== null) {
+                expect(visibleText(html)).toContain(`${PAUSE.lead} ${PAUSE.detail}`);
+            }
         },
     );
 });

@@ -31,6 +31,10 @@ trustPolicyExclude:
 # GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff. It reaches the site only through Astro's svgo,
 # and svgo 4.1.0 (the latest) and its css-select 6.0.0 both ask for "^7.0.0", which has no fixed
 # release. Remove this override once svgo accepts css-what 8.
+# domutils 4.1.0 (2026-12-22): the first release that fixes GHSA-42h4-gpjh-8xhf,
+# GHSA-67qx-9g9r-35qr and four moderate advisories. It too reaches the site only through svgo's
+# css-select 6.0.0, whose range has no fixed release. Remove it with css-what's.
 overrides:
   "@emnapi/runtime": 1.11.3
   css-what: 8.1.0
+  domutils: 4.1.0
